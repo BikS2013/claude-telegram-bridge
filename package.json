@@ -1,0 +1,25 @@
+{
+  "name": "claude-telegram-bridge",
+  "version": "0.1.0",
+  "description": "Standalone Telegram <-> Claude Code bridge daemon (Agent SDK, Vertex/Foundry compatible, no --channels)",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/src/index.js",
+    "smoke": "node dist/test_scripts/smoke-config.js && node dist/test_scripts/smoke-chunk.js && node dist/test_scripts/smoke-access.js",
+    "test": "npm run build && npm run smoke"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "0.3.170",
+    "grammy": "^1.43.0",
+    "dotenv": "^17.4.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "@types/node": "^25.9.2"
+  }
+}
